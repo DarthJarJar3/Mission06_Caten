@@ -1,0 +1,87 @@
+﻿@model Mission06_Caten.Models.Movie
+
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<h2>Add a New Movie</h2>
+
+<form asp-action="Create" method="post">
+    
+    <!-- Title (required) -->
+    <div class="form-group mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <!-- Director (required) -->
+    <div class="form-group mb-3">
+        <label asp-for="Director"></label>
+        <input asp-for="Director" class="form-control" />
+        <span asp-validation-for="Director" class="text-danger"></span>
+    </div>
+    
+    <!-- Year (required) -->
+    <div class="form-group mb-3">
+        <label asp-for="Year"></label>
+        <input asp-for="Year" type="number" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+    
+    <!-- Rating dropdown (required) -->
+    <div class="form-group mb-3">
+        <label asp-for="Rating"></label>
+        <select asp-for="Rating" class="form-control">
+            <option value="">-- Select Rating --</option>
+            @foreach (var rating in ViewBag.Ratings)
+            {
+                <option value="@rating">@rating</option>
+            }
+        </select>
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+    
+    <!-- Categories checkboxes (required - at least one) -->
+    <div class="form-group mb-3">
+        <label>Categories (select at least one)</label>
+        <div>
+            @foreach (var category in ViewBag.Categories)
+            {
+                <div class="form-check">
+                    <input type="checkbox"
+                           name="selectedCategories"
+                           value="@category.CategoryId"
+                           class="form-check-input" />
+                    <label class="form-check-label">@category.CategoryName</label>
+                </div>
+            }
+        </div>
+    </div>
+    
+    <!-- Lent To (optional) -->
+    <div class="form-group mb-3">
+        <label asp-for="LentTo"></label>
+        <input asp-for="LentTo" class="form-control" />
+    </div>
+    
+    <!-- Edited checkbox (optional) -->
+    <div class="form-group mb-3">
+        <div class="form-check">
+            <input asp-for="Edited" type="checkbox" class="form-check-input" />
+            <label asp-for="Edited" class="form-check-label">Edited Version?</label>
+        </div>
+    </div>
+    
+    <!-- Notes (optional, max 25 chars) -->
+    <div class="form-group mb-3">
+        <label asp-for="Notes"></label>
+        <input asp-for="Notes" class="form-control" maxlength="25" />
+        <small class="form-text text-muted">Maximum 25 characters</small>
+    </div>
+    
+    <!-- Submit button -->
+    <button type="submit" class="btn btn-primary">Add Movie</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    
+</form>

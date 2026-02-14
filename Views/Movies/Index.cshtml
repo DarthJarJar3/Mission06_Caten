@@ -1,0 +1,59 @@
+﻿@model List<Mission06_Caten.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movie Collection";
+}
+
+<h2>Joel's Movie Collection</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Movie</a>
+</p>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Director</th>
+                <th>Year</th>
+                <th>Rating</th>
+                <th>Categories</th>
+                <th>Lent To</th>
+                <th>Edited</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.Title</td>
+                    <td>@movie.Director</td>
+                    <td>@movie.Year</td>
+                    <td>@movie.Rating</td>
+                    <td>
+                        @string.Join(", ", movie.MovieCategories.Select(mc => mc.Category.CategoryName))
+                    </td>
+                    <td>@movie.LentTo</td>
+                    <td>@(movie.Edited ? "Yes" : "No")</td>
+                    <td>@movie.Notes</td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@movie.MovieId" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete @movie.Title?');">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No movies in the collection yet. <a asp-action="Create">Add your first movie!</a></p>
+}
