@@ -1,0 +1,87 @@
+@model Mission06_Caten.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h2>Edit Movie</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="MovieId" />
+
+    <div class="form-group mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Director"></label>
+        <input asp-for="Director" class="form-control" />
+        <span asp-validation-for="Director" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Year"></label>
+        <input asp-for="Year" type="number" class="form-control" />
+        <span asp-validation-for="Year" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Rating"></label>
+        <select asp-for="Rating" class="form-control">
+            <option value="">-- Select Rating --</option>
+            @foreach (var rating in ViewBag.Ratings)
+            {
+                <option value="@rating">@rating</option>
+            }
+        </select>
+        <span asp-validation-for="Rating" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId" class="form-control" required>
+            <option value="">-- Select a Category --</option>
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.CategoryId">@c.CategoryName</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="LentTo"></label>
+        <input asp-for="LentTo" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <div class="form-check">
+            <input asp-for="Edited" type="checkbox" class="form-check-input" />
+            <label asp-for="Edited" class="form-check-label">Edited Version?</label>
+        </div>
+    </div>
+
+    <div class="form-group mb-3">
+        <div class="form-check">
+            <input asp-for="CopiedToPlex" type="checkbox" class="form-check-input" />
+            <label asp-for="CopiedToPlex" class="form-check-label">Copied to Plex?</label>
+        </div>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Notes"></label>
+        <input asp-for="Notes" class="form-control" maxlength="25" />
+        <small class="form-text text-muted">Maximum 25 characters</small>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

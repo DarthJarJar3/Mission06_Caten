@@ -12,16 +12,16 @@
 
 @if (Model != null && Model.Any())
 {
-    <table class="table table-striped">
-        <thead>
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
             <tr>
                 <th>Title</th>
                 <th>Director</th>
                 <th>Year</th>
                 <th>Rating</th>
-                <th>Categories</th>
-                <th>Lent To</th>
+                <th>Category</th> <th>Lent To</th>
                 <th>Edited</th>
+                <th>Copied to Plex</th>
                 <th>Notes</th>
                 <th>Actions</th>
             </tr>
@@ -34,13 +34,15 @@
                     <td>@movie.Director</td>
                     <td>@movie.Year</td>
                     <td>@movie.Rating</td>
-                    <td>
-                        @string.Join(", ", movie.MovieCategories.Select(mc => mc.Category.CategoryName))
-                    </td>
-                    <td>@movie.LentTo</td>
+                    @* Simplified this line to look at the direct Category relationship *@
+                    <td>@movie.Category?.CategoryName</td>
+                    <td>@(movie.LentTo ?? "—")</td>
                     <td>@(movie.Edited ? "Yes" : "No")</td>
-                    <td>@movie.Notes</td>
+                    <td>@(movie.CopiedToPlex ? "Yes" : "No")</td>
+                    <td>@(movie.Notes ?? "—")</td>
                     <td>
+                        <a asp-action="Edit" asp-route-id="@movie.MovieId" class="btn btn-warning btn-sm">Edit</a>
+
                         <form asp-action="Delete" asp-route-id="@movie.MovieId" method="post" style="display:inline;">
                             <button type="submit" class="btn btn-danger btn-sm"
                                     onclick="return confirm('Are you sure you want to delete @movie.Title?');">

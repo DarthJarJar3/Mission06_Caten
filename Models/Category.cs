@@ -2,14 +2,13 @@
 
 namespace Mission06_Caten.Models
 {
-
     public class Category
     {
+        [Key]
+        [Required]
         public int CategoryId { get; set; }
 
         [Required]
         public string CategoryName { get; set; } = string.Empty;
-
-        public ICollection<MovieCategory> MovieCategories { get; set; } = new List<MovieCategory>();
     }
 }

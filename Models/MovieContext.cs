@@ -9,8 +9,10 @@ namespace Mission06_Caten.Models
         {
         }
 
+        // The provided database has a table named "Movies"
         public DbSet<Movie> Movies { get; set; }
+
+        // The provided database has a table named "Categories"
         public DbSet<Category> Categories { get; set; }
-        public DbSet<MovieCategory> MovieCategories { get; set; }
     }
 }
